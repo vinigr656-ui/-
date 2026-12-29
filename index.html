@@ -36,12 +36,13 @@ footer{text-align:center;color:#77738a;padding:30px;letter-spacing:2px}
 </head>
 <body>
 <header><h1>NOVA DZ</h1><p>صاكوشتك، ستيلك</p><a class="cta" href="#shop">شوف السلعة</a></header>
-<div class="perks"><span>🚚 توصيل لأولاد جلال وسيدي خالد</span><span>💬 الطلب في واتساب</span></div>
+<div class="perks"><span>🚚 توصيل لأولاد جلال وسيدي خالد</span><span>💬 تواصل معانا في أنستغرام</span></div>
 <main id="shop">
 <h2>السلعة تاعنا</h2>
 <div class="grid" id="grid"></div>
 <div class="box"><h2>التوصيل</h2><p>نوصلو لأولاد جلال وسيدي خالد برك.</p></div>
 </main>
+<div style="text-align:center;padding:0 16px"><a class="cta" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff" href="https://www.instagram.com/calishait/" target="_blank" rel="noopener">📷 راسلنا في أنستغرام @calishait</a></div>
 <footer>NOVA DZ</footer>
 <script>
 // عمر هنا: رقم الواتساب بلا + وبلا صفر، مثال: 2136XXXXXXXX
@@ -58,7 +59,7 @@ document.getElementById("grid").innerHTML = BAGS.map(b => `
     <div class="info"><h3>${b.name}</h3><p class="price">90 ألف (900 دج)</p>
     ${WHATSAPP
       ? `<a class="btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("سلام، حاب نطلب " + b.name)}">اطلب في واتساب</a>`
-      : `<span class="btn off">الطلب قريبا</span>`}
+      : `<a class="btn" href="https://ig.me/m/calishait" target="_blank" rel="noopener">اطلب في أنستغرام</a>`}
     </div>
   </article>`).join("");
 </script>
