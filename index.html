@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA DZ | صاكوشات في أولاد جلال وسيدي خالد</title>
+<meta name="description" content="متجر NOVA DZ: صاكوشات مع التوصيل في أولاد جلال وسيدي خالد.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Tahoma,sans-serif;background:#f6f5f2;color:#16181d;line-height:1.6}
+header{background:#111827;color:#fff;text-align:center;padding:48px 20px}
+header h1{font-size:2.6rem;letter-spacing:3px;direction:ltr}
+header p{color:#d1d5db;margin-top:8px}
+main{max-width:900px;margin:auto;padding:28px 16px}
+h2{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px #0000000f}
+.photo{aspect-ratio:4/3;display:grid;place-items:center;background:#e5e7eb;color:#6b7280}
+.photo img{width:100%;height:100%;object-fit:cover}
+.info{padding:14px}
+.price{font-weight:700;color:#b45309;font-size:1.2rem;margin:4px 0 12px}
+.btn{display:block;text-align:center;background:#15803d;color:#fff;padding:11px;border-radius:10px;text-decoration:none}
+.btn.off{background:#9ca3af}
+.box{background:#fff;border-radius:16px;padding:18px;margin-top:24px}
+footer{text-align:center;color:#6b7280;padding:24px}
+</style>
+</head>
+<body>
+<header><h1>NOVA DZ</h1><p>صاكوشات بسوم مليح، والتوصيل حتى لعندك</p></header>
+<main>
+<h2>السلعة تاعنا</h2>
+<div class="grid" id="grid"></div>
+<div class="box"><h2>التوصيل</h2><p>نوصلو لأولاد جلال وسيدي خالد برك.</p></div>
+</main>
+<footer>NOVA DZ</footer>
+<script>
+// عمر هنا: رقم الواتساب بلا + وبلا صفر، مثال: 2136XXXXXXXX
+const WHATSAPP = "";
+// حط اسم التصويرة في img، مثال: "bag1.jpg"
+const BAGS = [
+  {name:"صاكوشة 1", img:""},
+  {name:"صاكوشة 2", img:""},
+  {name:"صاكوشة 3", img:""}
+];
+document.getElementById("grid").innerHTML = BAGS.map(b => `
+  <article class="card">
+    <div class="photo">${b.img ? `<img src="${b.img}" alt="${b.name}">` : "التصويرة قريبا"}</div>
+    <div class="info"><h3>${b.name}</h3><p class="price">90 ألف (900 دج)</p>
+    ${WHATSAPP
+      ? `<a class="btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("سلام، حاب نطلب " + b.name)}">اطلب في واتساب</a>`
+      : `<span class="btn off">الطلب قريبا</span>`}
+    </div>
+  </article>`).join("");
+</script>
+</body>
+</html>
