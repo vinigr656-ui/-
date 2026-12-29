@@ -52,7 +52,7 @@ const BAGS = [
   {name:"صاكوشة زرقا", img:"bag-blue.jpg"},
   {name:"صاكوشة رمادية", img:"bag-grey.jpg"}
 ];
-document.getElementById("grid").innerHTML = BAGS.map(b => `
+const render = list => document.getElementById("grid").innerHTML = list.map(b => `
   <article class="card">
     <div class="photo">${b.img ? `<img src="${b.img}" alt="${b.name}">` : "التصويرة قريبا"}</div>
     <div class="info"><h3>${b.name}</h3><p class="price">90 ألف (900 دج)</p>
@@ -61,6 +61,19 @@ document.getElementById("grid").innerHTML = BAGS.map(b => `
       : `<a class="btn" href="https://ig.me/m/calishait" target="_blank" rel="noopener">اطلب في أنستغرام</a>`}
     </div>
   </article>`).join("");
+render(BAGS);
+// كل تصويرة سميتها تبدا بـ bag- تبان وحدها في الموقع
+const clean = t => t.replace(/[<>"'&]/g, "");
+fetch("https://api.github.com/repos/vinigr656-ui/-/contents/")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(files => {
+    const list = files.filter(f => /^bag-.+\.(jpe?g|png|webp)$/i.test(f.name)).map(f => {
+      const known = BAGS.find(x => x.img === f.name);
+      return known || {name: clean(f.name.replace(/^bag-/i,"").replace(/\.\w+$/,"").replace(/[-_]/g," ")), img: encodeURIComponent(f.name)};
+    });
+    if (list.length) render(list);
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>
