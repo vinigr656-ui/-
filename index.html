@@ -106,8 +106,8 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;backg
 @keyframes bye{to{opacity:0;visibility:hidden;transform:translateY(-30px)}}
 @media (prefers-reduced-motion:reduce){#welcome{display:none}}
 /* ---------- القفة ---------- */
-#basket{position:fixed;left:50%;bottom:8px;width:240px;height:200px;margin-left:-120px;z-index:55;pointer-events:none;translate:0 130%;visibility:hidden;transition:translate .45s cubic-bezier(.3,1.35,.5,1),visibility .45s}
-#basket.up{translate:0 0;visibility:visible}
+#basket{position:fixed;left:50%;bottom:8px;width:240px;height:200px;margin-left:-120px;z-index:55;pointer-events:none;transform:translateY(130%);visibility:hidden;transition:transform .45s cubic-bezier(.3,1.35,.5,1),visibility .45s}
+#basket.up{transform:none;visibility:visible}
 #basket svg,#inside{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #basket svg{filter:drop-shadow(0 8px 10px #0004)}
 #inside img{position:absolute;width:140px;left:50px;top:52px}
@@ -281,7 +281,6 @@ function add(i, from) {
     cart.set(b.name, {b, n: (cart.get(b.name)?.n || 0) + 1}); drawCart();
     $("#count").animate([{transform: "scale(1.7)"}, {transform: "none"}], {duration: 400, easing: "ease-out"});
   };
-  if (RM) return done();
   const a = from.getBoundingClientRect();
   flying++; clearTimeout(away); basket.classList.add("up");
   const f = new Image(), w = Math.min(a.width, 260);
@@ -298,7 +297,7 @@ function add(i, from) {
     g.animate([{transform: `translateY(${up}px)`}, {transform: "translateY(10px)", offset: .8}, {transform: "none"}], {duration: 450, easing: "ease-in"}).onfinish = () => {
       basket.animate([{scale: "1 1"}, {scale: "1.08 .9"}, {scale: ".96 1.04"}, {scale: "1 1"}], {duration: 350});
       done();
-      if (!--flying) away = setTimeout(() => { basket.classList.remove("up"); away = setTimeout(() => inside.innerHTML = "", 500); }, 1100);
+      if (!--flying) away = setTimeout(() => { basket.classList.remove("up"); away = setTimeout(() => inside.innerHTML = "", 500); }, 2000);
     };
   };
 }
