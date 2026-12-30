@@ -380,6 +380,18 @@ const bye = () => { wel.classList.add("gone"); setTimeout(() => wel.remove(), 60
 wel.onclick = bye; setTimeout(bye, 3200);
 $("#hello").textContent = "مرحبا بيك 👋 " + (h >= 5 && h < 12 ? "صباح الخير" : "مساء الخير") + "، نورت المحل";
 
+/* ---------- إشعار لصاحب المحل كي يدخل زائر ---------- */
+// حل الموقع بـ ?owner=1 مرة وحدة باش تيليفونك ما يتحسبش (و ?owner=0 باش يرجع يتحسب)
+try {
+  const own = new URLSearchParams(location.search).get("owner");
+  if (own === "1") localStorage.setItem("owner", "1");
+  if (own === "0") localStorage.removeItem("owner");
+  if (location.hostname.endsWith("github.io") && !localStorage.getItem("owner") && !sessionStorage.getItem("told")) {
+    sessionStorage.setItem("told", "1");
+    fetch("https://ntfy.sh/nova-dz-82eeb8b697b3", {method: "POST", body: "👀 كاين زائر جديد في متجر NOVA DZ"}).catch(() => {});
+  }
+} catch (e) {}
+
 /* ---------- البداية ---------- */
 function start() { hangBack(); buildRail(); buildShow(); drawCart(); }
 let lw = innerWidth;
