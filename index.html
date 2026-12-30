@@ -5,74 +5,147 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOVA DZ | صاكوشات في أولاد جلال وسيدي خالد</title>
 <meta name="description" content="متجر NOVA DZ: صاكوشات مع التوصيل في أولاد جلال وسيدي خالد.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#ECEAE7;--ink:#151919;--mid:#565957;--accent:#4F7FAE}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,Tahoma,sans-serif;background:radial-gradient(circle at 80% 0,#2b2140,#0b0b12 55%);color:#f5f3ee;line-height:1.7;min-height:100vh}
-header{text-align:center;padding:70px 20px 56px;animation:up .9s ease both}
-header h1{font-size:clamp(3rem,15vw,5.5rem);font-weight:900;letter-spacing:4px;direction:ltr;background:linear-gradient(90deg,#f6d365,#fff3c4,#d4a13d,#f6d365);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-header p{color:#c9c6d3;margin:6px 0 26px;font-size:1.1rem}
-.cta{display:inline-block;background:linear-gradient(135deg,#f6d365,#d4a13d);color:#17120a;font-weight:800;padding:13px 34px;border-radius:99px;text-decoration:none;box-shadow:0 8px 30px #d4a13d55}
-.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px}
-.perks span{border:1px solid #ffffff22;background:#ffffff0d;border-radius:99px;padding:6px 16px;font-size:.9rem}
-main{max-width:940px;margin:auto;padding:44px 16px}
-h2{text-align:center;margin-bottom:22px;font-size:1.7rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:linear-gradient(180deg,#ffffff14,#ffffff07);border:1px solid #ffffff1f;border-radius:24px;overflow:hidden;transition:.35s;animation:up .9s ease both}
-.card:hover{transform:translateY(-8px);border-color:#f6d365;box-shadow:0 18px 40px #0008}
-.photo{aspect-ratio:4/3;display:grid;place-items:center;background:#ffffff0a;color:#9d99ab;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;transition:.5s}
-.card:hover img{transform:scale(1.07)}
-.info{padding:18px;text-align:center}
-.price{font-weight:900;color:#f6d365;font-size:1.35rem;margin:4px 0 14px}
-.btn{display:block;background:#1fa855;color:#fff;padding:13px;border-radius:14px;text-decoration:none;font-weight:700}
-.btn.off{background:#ffffff1a;color:#aaa}
-.box{text-align:center;border:1px dashed #f6d36566;border-radius:24px;padding:24px;margin-top:40px}
-footer{text-align:center;color:#77738a;padding:30px;letter-spacing:2px}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes shine{to{background-position:300% 0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{font-family:Cairo,system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.logo{font-family:"Archivo Black",sans-serif;text-transform:uppercase;direction:ltr}
+nav{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--bg);box-shadow:0 1px 0 #15191920}
+nav .logo{font-size:22px}
+nav a.l{font-weight:900;font-size:14px;margin-inline-start:18px}
+.lbl{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13px}
+.lbl:before{content:"";width:10px;height:10px;background:var(--accent)}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 20px;font-weight:900;background:var(--ink);color:var(--bg);clip-path:polygon(0 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px));transition:background .15s}
+.btn:hover,.btn:focus-visible{background:var(--accent)}
+.hero{min-height:calc(100svh - 56px);max-width:1100px;margin:auto;padding:28px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.hero .ui{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.hero figure{align-self:center;width:min(100%,520px);animation:rise .8s .55s both}
+.hero img,.card img,.poster img,.slide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+h1{font-weight:900;line-height:1.15;text-align:center}
+h1 span{display:block;animation:rise .6s .5s both}
+h1 .a{font-size:clamp(34px,10vw,80px)}
+h1 .b{font-size:clamp(68px,22vw,170px);color:var(--accent);animation-delay:.63s}
+h2{font-size:clamp(36px,10vw,64px);font-weight:900;line-height:1.2}
+section.s{padding:56px 20px;max-width:1100px;margin:auto}
+.stage{position:relative;height:min(62vw,340px);margin:20px 0;touch-action:pan-y;direction:ltr}
+.slide{position:absolute;top:50%;left:50%;width:min(68vw,400px);transition:transform .8s cubic-bezier(.45,0,.55,1),opacity .8s;box-shadow:0 14px 30px #0003}
+.ctl{display:flex;justify-content:center;align-items:center;gap:20px;direction:ltr}
+.circ{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;font-size:20px}
+.panel{text-align:center;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.panel h3{font-size:26px;font-weight:900}
+.price{font-weight:900;color:var(--accent);font-size:20px}
+.dark{background:var(--ink);color:var(--bg)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:14px}
+.card{flex:none;width:min(78vw,400px);scroll-snap-align:start}
+.card h4{font-size:21px;font-weight:900;margin-top:6px}
+.card .lbl{margin-top:14px}
+.card .btn{background:var(--bg);color:var(--ink);margin-top:12px}
+.card .btn:hover{background:var(--accent)}
+.poster{position:relative;margin-bottom:26px;max-width:620px}
+.poster b{position:absolute;bottom:4%;inset-inline:0;text-align:center;font-weight:400;font-size:clamp(30px,9vw,54px);color:#fff;text-shadow:0 2px 12px #000a}
+.campaign .btn{display:inline-flex;margin-top:22px;background:var(--bg);color:var(--ink)}
+footer{padding:30px 20px;text-align:center;font-weight:700;color:var(--mid)}
+.ov{position:fixed;left:0;right:0;height:50%;background:#0d0d0d;z-index:100;pointer-events:none;animation:outL .45s .45s cubic-bezier(.25,1,.5,1) forwards}
+.ov.t{top:0;height:calc(50% + 1px)}.ov.u{bottom:0;animation-name:outR}
+@keyframes outL{to{transform:translateX(-100%);visibility:hidden}}
+@keyframes outR{to{transform:translateX(100%);visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ov{display:none}}
 </style>
 </head>
 <body>
-<header><h1>NOVA DZ</h1><p>صاكوشتك، ستيلك</p><a class="cta" href="#shop">شوف السلعة</a></header>
-<div class="perks"><span>🚚 توصيل لأولاد جلال وسيدي خالد</span><span>💬 تواصل معانا في أنستغرام</span></div>
-<main id="shop">
-<h2>السلعة تاعنا</h2>
-<div class="grid" id="grid"></div>
-<p style="text-align:center;margin-top:24px"><a class="cta" href="https://github.com/vinigr656-ui/-/upload/main" target="_blank" rel="noopener">➕ زيد صاكوشة (لصاحب المحل)</a></p>
-<div class="box"><h2>التوصيل</h2><p>نوصلو لأولاد جلال وسيدي خالد برك.</p></div>
-</main>
-<div style="text-align:center;padding:0 16px"><a class="cta" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff" href="https://www.instagram.com/calishait/" target="_blank" rel="noopener">📷 راسلنا في أنستغرام @calishait</a></div>
-<footer>NOVA DZ</footer>
+<div class="ov t"></div><div class="ov u"></div>
+<nav><a href="#top" class="logo">Nova DZ</a><div><a class="l" href="#runway">العرض</a><a class="l" href="#shop">السلعة</a><a class="l" href="#about">التوصيل</a></div></nav>
+
+<header class="hero" id="top">
+  <div class="ui">
+    <div class="lbl">كوليكسيون 01</div>
+    <a class="btn" href="#shop">شوف السلعة <span>←</span></a>
+  </div>
+  <figure><img id="heroImg" src="bag-blue.jpg" alt="صاكوشة"></figure>
+  <h1><span class="a">صاكوشتك</span><span class="b">ستيلك.</span></h1>
+</header>
+
+<section class="s" id="runway">
+  <h2>العرض</h2>
+  <div class="stage" id="stage"></div>
+  <div class="ctl"><button class="circ" id="prev" aria-label="اللي قبل">←</button><button id="play" style="font-weight:900">وقف</button><button class="circ" id="next" aria-label="اللي بعد">→</button></div>
+  <div class="panel" aria-live="polite"><h3 id="pName"></h3><p class="price">90 ألف (900 دج)</p><a class="btn" id="pCta" target="_blank" rel="noopener">اطلبها <span>←</span></a></div>
+</section>
+
+<div class="dark">
+<section class="s" id="shop">
+  <h2>السلعة تاعنا</h2>
+  <div class="track" id="track"></div>
+</section>
+<section class="s campaign" id="about">
+  <div class="poster"><img id="posterImg" src="bag-grey.jpg" alt="صاكوشة"><b class="logo">Nova DZ</b></div>
+  <div class="lbl">التوصيل</div>
+  <h2>نوصلو لأولاد جلال<br>وسيدي خالد.</h2>
+  <a class="btn" href="https://www.instagram.com/calishait/" target="_blank" rel="noopener">راسلنا في أنستغرام <span>←</span></a>
+</section>
+</div>
+
+<footer>NOVA DZ · <a href="https://github.com/vinigr656-ui/-/upload/main" target="_blank" rel="noopener">➕ زيد صاكوشة (لصاحب المحل)</a></footer>
+
 <script>
 // عمر هنا: رقم الواتساب بلا + وبلا صفر، مثال: 2136XXXXXXXX
 const WHATSAPP = "";
-// حط اسم التصويرة في img، مثال: "bag1.jpg"
-const BAGS = [
+let bags = [
   {name:"صاكوشة زرقا", img:"bag-blue.jpg"},
   {name:"صاكوشة رمادية", img:"bag-grey.jpg"}
 ];
-const render = list => document.getElementById("grid").innerHTML = list.map(b => `
-  <article class="card">
-    <div class="photo">${b.img ? `<img src="${b.img}" alt="${b.name}">` : "التصويرة قريبا"}</div>
-    <div class="info"><h3>${b.name}</h3><p class="price">90 ألف (900 دج)</p>
-    ${WHATSAPP
-      ? `<a class="btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("سلام، حاب نطلب " + b.name)}">اطلب في واتساب</a>`
-      : `<a class="btn" href="https://ig.me/m/calishait" target="_blank" rel="noopener">اطلب في أنستغرام</a>`}
-    </div>
-  </article>`).join("");
-render(BAGS);
+const $ = id => document.getElementById(id);
+const link = b => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("سلام، حاب نطلب " + b.name)}` : "https://ig.me/m/calishait";
+let cur = 0, timer = null;
+
+function place() {
+  const n = bags.length;
+  [...$("stage").children].forEach((el, i) => {
+    let d = (i - cur + n) % n;
+    if (d > n / 2) d -= n;
+    const x = d * 62, front = d === 0;
+    el.style.transform = `translate(-50%,-50%) translateX(${x}%) scale(${front ? 1 : .68})`;
+    el.style.opacity = front ? 1 : Math.abs(d) === 1 ? .5 : 0;
+    el.style.zIndex = front ? 3 : 2;
+  });
+  $("pName").textContent = bags[cur].name;
+  $("pCta").href = link(bags[cur]);
+}
+const step = d => { cur = (cur + d + bags.length) % bags.length; place(); };
+function play(on) {
+  clearInterval(timer); timer = on ? setInterval(() => step(1), 2500) : null;
+  $("play").textContent = on ? "وقف" : "شغّل";
+}
+function render() {
+  cur = 0;
+  $("stage").innerHTML = bags.map(b => `<div class="slide"><img src="${b.img}" alt="${b.name}"></div>`).join("");
+  $("track").innerHTML = bags.map((b, i) => `<article class="card"><img src="${b.img}" alt="${b.name}" loading="lazy"><div class="lbl">${i + 1} / صاكوشة</div><h4>${b.name}</h4><p class="price">90 ألف (900 دج)</p><a class="btn" href="${link(b)}" target="_blank" rel="noopener">${WHATSAPP ? "اطلب في واتساب" : "اطلب في أنستغرام"} <span>←</span></a></article>`).join("");
+  $("heroImg").src = bags[0].img;
+  $("posterImg").src = bags[bags.length - 1].img;
+  place();
+}
+$("next").onclick = () => { play(false); step(1); };
+$("prev").onclick = () => { play(false); step(-1); };
+$("play").onclick = () => play(!timer);
+let x0 = null;
+$("stage").onpointerdown = e => x0 = e.clientX;
+$("stage").onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { play(false); step(e.clientX < x0 ? 1 : -1); } x0 = null; };
+render();
+play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+
 // كل تصويرة سميتها تبدا بـ bag- تبان وحدها في الموقع
 const clean = t => t.replace(/[<>"'&]/g, "");
 fetch("https://api.github.com/repos/vinigr656-ui/-/contents/")
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(files => {
-    const list = files.filter(f => /^bag-.+\.(jpe?g|png|webp)$/i.test(f.name)).map(f => {
-      const known = BAGS.find(x => x.img === f.name);
-      return known || {name: clean(f.name.replace(/^bag-/i,"").replace(/\.\w+$/,"").replace(/[-_]/g," ")), img: encodeURIComponent(f.name)};
-    });
-    if (list.length) render(list);
+    const list = files.filter(f => /^bag-.+\.(jpe?g|png|webp)$/i.test(f.name)).map(f =>
+      bags.find(b => b.img === f.name) || {name: clean(f.name.replace(/^bag-/i,"").replace(/\.\w+$/,"").replace(/[-_]/g," ")), img: encodeURIComponent(f.name)});
+    if (list.length) { bags = list; render(); }
   })
   .catch(() => {});
 </script>
