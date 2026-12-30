@@ -283,6 +283,13 @@ new IntersectionObserver(e => { seen = e[0].isIntersecting; rest(); }, {threshol
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .6});
 document.querySelectorAll("#how li").forEach((li, i) => { li.style.transitionDelay = i * .08 + "s"; io.observe(li); });
 
+// إذا التصويرة المقصوصة ما تحلتش، بين التصويرة العادية
+addEventListener("error", e => {
+  const t = e.target, src = t.tagName === "IMG" && t.getAttribute("src");
+  const b = src && bags.find(x => x.cut === src);
+  if (b) { t.classList.add("pic", "flat"); t.src = b.img; }
+}, true);
+
 /* ---------- البداية ---------- */
 function start() { hangBack(); buildRail(); buildShow(); drawCart(); }
 let lw = innerWidth;
