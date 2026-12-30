@@ -2,150 +2,304 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOVA DZ | صاكوشات في أولاد جلال وسيدي خالد</title>
 <meta name="description" content="متجر NOVA DZ: صاكوشات مع التوصيل في أولاد جلال وسيدي خالد.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ECEAE7;--ink:#151919;--mid:#565957;--accent:#4F7FAE}
+:root{--stage:#ece8e6;--ink:#12161c;--accent:#b3121d}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
-body{font-family:Cairo,system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+body{font-family:Cairo,system-ui,Tahoma,sans-serif;background:var(--stage);color:var(--ink);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.logo{font-family:"Archivo Black",sans-serif;text-transform:uppercase;direction:ltr}
-nav{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--bg);box-shadow:0 1px 0 #15191920}
-nav .logo{font-size:22px}
-nav a.l{font-weight:900;font-size:14px;margin-inline-start:18px}
-.lbl{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13px}
-.lbl:before{content:"";width:10px;height:10px;background:var(--accent)}
-.btn{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 20px;font-weight:900;background:var(--ink);color:var(--bg);clip-path:polygon(0 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px));transition:background .15s}
-.btn:hover,.btn:focus-visible{background:var(--accent)}
-.hero{min-height:calc(100svh - 56px);max-width:1100px;margin:auto;padding:28px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.hero .ui{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.hero figure{align-self:center;width:min(100%,520px);animation:rise .8s .55s both}
-.hero img,.card img,.poster img,.slide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-h1{font-weight:900;line-height:1.15;text-align:center}
-h1 span{display:block;animation:rise .6s .5s both}
-h1 .a{font-size:clamp(34px,10vw,80px)}
-h1 .b{font-size:clamp(68px,22vw,170px);color:var(--accent);animation-delay:.63s}
-h2{font-size:clamp(36px,10vw,64px);font-weight:900;line-height:1.2}
-section.s{padding:56px 20px;max-width:1100px;margin:auto}
-.stage{position:relative;height:min(62vw,340px);margin:20px 0;touch-action:pan-y;direction:ltr}
-.slide{position:absolute;top:50%;left:50%;width:min(68vw,400px);transition:transform .8s cubic-bezier(.45,0,.55,1),opacity .8s;box-shadow:0 14px 30px #0003}
-.ctl{display:flex;justify-content:center;align-items:center;gap:20px;direction:ltr}
-.circ{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;font-size:20px}
-.panel{text-align:center;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.panel h3{font-size:26px;font-weight:900}
-.price{font-weight:900;color:var(--accent);font-size:20px}
-.dark{background:var(--ink);color:var(--bg)}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:14px}
-.card{flex:none;width:min(78vw,400px);scroll-snap-align:start}
-.card h4{font-size:21px;font-weight:900;margin-top:6px}
-.card .lbl{margin-top:14px}
-.card .btn{background:var(--bg);color:var(--ink);margin-top:12px}
-.card .btn:hover{background:var(--accent)}
-.poster{position:relative;margin-bottom:26px;max-width:620px}
-.poster b{position:absolute;bottom:4%;inset-inline:0;text-align:center;font-weight:400;font-size:clamp(30px,9vw,54px);color:#fff;text-shadow:0 2px 12px #000a}
-.campaign .btn{display:inline-flex;margin-top:22px;background:var(--bg);color:var(--ink)}
-footer{padding:30px 20px;text-align:center;font-weight:700;color:var(--mid)}
-.ov{position:fixed;left:0;right:0;height:50%;background:#0d0d0d;z-index:100;pointer-events:none;animation:outL .45s .45s cubic-bezier(.25,1,.5,1) forwards}
-.ov.t{top:0;height:calc(50% + 1px)}.ov.u{bottom:0;animation-name:outR}
-@keyframes outL{to{transform:translateX(-100%);visibility:hidden}}
-@keyframes outR{to{transform:translateX(100%);visibility:hidden}}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ov{display:none}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{-webkit-user-drag:none;user-select:none}
+.logo{font-family:"Archivo Black",Arial,sans-serif;direction:ltr}
+nav{position:fixed;inset:0 0 auto;height:60px;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--stage)}
+nav .logo{font-size:23px}
+#cartBtn{display:flex;align-items:center;gap:8px;font-weight:900}
+#count{display:grid;place-items:center;min-width:28px;height:28px;background:var(--accent);color:#fff}
+.btn{background:var(--ink);color:#fff;font-weight:900;min-height:48px;padding:8px 22px;transition:background .25s,transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn:hover{background:#343a44}.btn:active{transform:scale(.96)}
+.btn.line{background:none;color:inherit;border:1.5px solid currentColor}
+.btn.red{background:var(--accent)}
+section{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+
+#rail{height:100svh;min-height:600px;touch-action:pan-y}
+#bar{position:absolute;left:0;right:0;top:96px;height:5px;background:linear-gradient(#b9b6b5,#77787a 45%,#4e5154)}
+#slots{position:absolute;inset:0;direction:ltr}
+.slot{position:absolute;top:98px;left:0;transform-origin:50% 0;will-change:transform;touch-action:pan-y;transition:opacity .35s}
+.slot svg{display:block;width:100%;overflow:visible}
+.slot .pic{display:block;width:100%;filter:drop-shadow(4px 12px 12px #28181440)}
+.pic.flat{aspect-ratio:4/3;object-fit:cover;border:6px solid #fff}
+.tag{display:inline-block;margin-top:10px;background:#fff;font-weight:900;font-size:13px;padding:2px 10px;box-shadow:0 1px 3px #0002}
+.home{transition:opacity .3s}
+#rail h1{position:absolute;left:0;right:0;bottom:68px;text-align:center;font-size:clamp(64px,19vw,210px);line-height:.95;font-weight:400;white-space:nowrap}
+#rail .sub{position:absolute;bottom:20px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:13px}
+#hint{position:absolute;left:0;right:0;bottom:calc(68px + clamp(70px,21vw,230px));text-align:center;font-weight:700;font-size:14px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 -6px}}
+#rail.open .slot{opacity:.08;pointer-events:none}
+#rail.open .home{opacity:0;pointer-events:none}
+
+#view{position:fixed;inset:60px 0 0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;background:#ece8e6ee;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s;overflow:auto}
+#view.on{visibility:visible;opacity:1}
+#stageImg{width:min(88vw,520px,62svh);perspective:900px;touch-action:none}
+#heroImg{display:block;width:100%;filter:drop-shadow(8px 22px 22px #28181447);transform-style:preserve-3d;transition:rotate .15s}
+#heroImg.zoomed{filter:none;box-shadow:0 18px 40px #0004}
+#view h2{font-size:34px;font-weight:900;line-height:1.2}
+.price{font-weight:900;color:var(--accent);font-size:22px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+#show{background:var(--ink);color:#fff;padding:64px 0 40px;text-align:center}
+h3.big{font-size:clamp(40px,11vw,80px);font-weight:900;line-height:1.2}
+#stage{position:relative;height:clamp(260px,70vw,480px);direction:ltr;touch-action:pan-y;cursor:grab}
+.model{position:absolute;left:50%;top:50%;width:min(62vw,460px);will-change:transform}
+.model img{display:block;width:100%;filter:drop-shadow(0 24px 18px #0009)}
+#stage::before{content:"";position:absolute;left:12%;right:12%;top:12%;bottom:8%;background:radial-gradient(closest-side,#ffffff30,#ffffff00)}
+#mName{font-size:26px;font-weight:900;transition:opacity .2s,translate .2s}
+#mName.off{opacity:0;translate:0 12px}
+.dots{display:flex;justify-content:center;gap:8px;margin:12px 0 18px;direction:ltr}
+.dots button{width:28px;height:4px;background:#fff4;overflow:hidden}
+.dots i{display:block;height:100%;width:0;background:#fff}
+.dots .on i{width:100%;transition:width 3s linear}
+
+#how{padding:64px 18px;max-width:720px;margin:auto}
+#how ol{list-style:none;margin:22px 0}
+#how li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #12161c55;font-weight:700;font-size:18px;opacity:0;translate:40px 0;transition:opacity .6s,translate .6s}
+#how li.in{opacity:1;translate:0}
+#how li b{color:var(--accent);font-size:26px;line-height:1.1}
+footer{text-align:center;padding:24px;font-weight:700;font-size:13px;color:#565957}
+
+#shade{position:fixed;inset:0;background:#0007;z-index:48;visibility:hidden;opacity:0;transition:.3s}
+#cart{position:fixed;left:0;right:0;bottom:0;z-index:49;max-height:80svh;overflow:auto;background:#fff;padding:20px;translate:0 105%;visibility:hidden;transition:translate .45s cubic-bezier(.2,.8,.2,1),visibility .45s;max-width:520px;margin:auto}
+body.cart #shade{visibility:visible;opacity:1}
+body.cart #cart{translate:0;visibility:visible}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #0001;font-weight:700}
+.row img{width:64px;height:52px;object-fit:contain}
+.row span{flex:1}
+.row button{width:34px;height:34px;border:1px solid var(--ink);font-weight:900}
+#total{font-weight:900;font-size:20px;margin:16px 0}
+#cart .btn{width:100%;margin-top:8px}
+#msg{font-size:13px;margin-top:10px;white-space:pre-line;user-select:text}
+.fly{position:fixed;left:0;top:0;z-index:60;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="ov t"></div><div class="ov u"></div>
-<nav><a href="#top" class="logo">Nova DZ</a><div><a class="l" href="#runway">العرض</a><a class="l" href="#shop">السلعة</a><a class="l" href="#about">التوصيل</a></div></nav>
+<nav><a class="logo" href="#rail">NOVA DZ</a><button id="cartBtn">القفة <b id="count">0</b></button></nav>
 
-<header class="hero" id="top">
-  <div class="ui">
-    <div class="lbl">كوليكسيون 01</div>
-    <a class="btn" href="#shop">شوف السلعة <span>←</span></a>
-  </div>
-  <figure><img id="heroImg" src="bag-blue.jpg" alt="صاكوشة"></figure>
-  <h1><span class="a">صاكوشتك</span><span class="b">ستيلك.</span></h1>
-</header>
-
-<section class="s" id="runway">
-  <h2>العرض</h2>
-  <div class="stage" id="stage"></div>
-  <div class="ctl"><button class="circ" id="prev" aria-label="اللي قبل">←</button><button id="play" style="font-weight:900">وقف</button><button class="circ" id="next" aria-label="اللي بعد">→</button></div>
-  <div class="panel" aria-live="polite"><h3 id="pName"></h3><p class="price">90 ألف (900 دج)</p><a class="btn" id="pCta" target="_blank" rel="noopener">اطلبها <span>←</span></a></div>
+<section id="rail" aria-label="الساكوات">
+  <div id="bar"></div><div id="slots"></div>
+  <div class="home" id="hint">← اسحب وحرك · اضغط على الساكوشة →</div>
+  <h1 class="logo home">NOVA DZ</h1>
+  <div class="sub home"><span>صاكوشتك، ستيلك</span><span>أولاد جلال · سيدي خالد</span></div>
 </section>
 
-<div class="dark">
-<section class="s" id="shop">
-  <h2>السلعة تاعنا</h2>
-  <div class="track" id="track"></div>
-</section>
-<section class="s campaign" id="about">
-  <div class="poster"><img id="posterImg" src="bag-grey.jpg" alt="صاكوشة"><b class="logo">Nova DZ</b></div>
-  <div class="lbl">التوصيل</div>
-  <h2>نوصلو لأولاد جلال<br>وسيدي خالد.</h2>
-  <a class="btn" href="https://www.instagram.com/calishait/" target="_blank" rel="noopener">راسلنا في أنستغرام <span>←</span></a>
-</section>
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vName">
+  <div id="stageImg"><img id="heroImg" alt=""></div>
+  <h2 id="vName"></h2><p class="price">90 ألف (900 دج)</p>
+  <div class="acts"><button class="btn red" id="vAdd">زيدها للقفة</button><button class="btn line" id="vPhoto">شوف التصويرة</button><button class="btn line" id="vClose">علقها</button></div>
 </div>
 
+<section id="show" aria-label="العرض">
+  <h3 class="big">العرض</h3>
+  <div id="stage"></div>
+  <p id="mName" aria-live="polite"></p><p class="price" style="color:#ff9a94">900 دج</p>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="mAdd" style="background:#fff;color:var(--ink)">زيدها للقفة</button>
+</section>
+
+<section id="how">
+  <h3 class="big">كيفاش تطلب</h3>
+  <ol><li><b>1</b>اختار الساكوشة وزيدها للقفة.</li><li><b>2</b>اضغط «اطلب» وتتكوبى الكوموند.</li><li><b>3</b>الصقها في أنستغرام وابعثها.</li><li><b>4</b>التوصيل لأولاد جلال وسيدي خالد برك.</li></ol>
+  <a class="btn" href="https://www.instagram.com/calishait/" target="_blank" rel="noopener">راسلنا في أنستغرام</a>
+</section>
 <footer>NOVA DZ · <a href="https://github.com/vinigr656-ui/-/upload/main" target="_blank" rel="noopener">➕ زيد صاكوشة (لصاحب المحل)</a></footer>
 
+<div id="shade"></div>
+<aside id="cart" aria-label="القفة"><h2>القفة تاعك</h2><div id="rows"></div><p id="total"></p><button class="btn red" id="order">اطلب في أنستغرام</button><button class="btn line" id="closeCart">كمل شوف</button><p id="msg"></p></aside>
+
 <script>
-// عمر هنا: رقم الواتساب بلا + وبلا صفر، مثال: 2136XXXXXXXX
-const WHATSAPP = "";
+const $ = s => document.querySelector(s);
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PRICE = 900;
 let bags = [
-  {name:"صاكوشة زرقا", img:"bag-blue.jpg"},
-  {name:"صاكوشة رمادية", img:"bag-grey.jpg"}
+  {name:"صاكوشة زرقا", img:"bag-blue.jpg", cut:"cut-blue.webp"},
+  {name:"صاكوشة رمادية", img:"bag-grey.jpg", cut:"cut-grey.webp"}
 ];
-const $ = id => document.getElementById(id);
-const link = b => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("سلام، حاب نطلب " + b.name)}` : "https://ig.me/m/calishait";
-let cur = 0, timer = null;
+const pic = b => b.cut || b.img;
 
-function place() {
-  const n = bags.length;
-  [...$("stage").children].forEach((el, i) => {
-    let d = (i - cur + n) % n;
-    if (d > n / 2) d -= n;
-    const x = d * 62, front = d === 0;
-    el.style.transform = `translate(-50%,-50%) translateX(${x}%) scale(${front ? 1 : .68})`;
-    el.style.opacity = front ? 1 : Math.abs(d) === 1 ? .5 : 0;
-    el.style.zIndex = front ? 3 : 2;
+/* ---------- الحبل: فيزياء التعلاق ---------- */
+let slots = [], rx = 0, vx = 0, min = 0, drag = null, moved = false, open = null;
+function buildRail() {
+  const W = innerWidth, w = Math.min(W * .44, 340), gap = W * .04, total = bags.length * w + (bags.length - 1) * gap;
+  let x = Math.max(gap, (W - total) / 2);
+  $("#slots").innerHTML = "";
+  slots = bags.map((b, i) => {
+    const e = document.createElement("button");
+    e.className = "slot"; e.style.width = w + "px"; e.setAttribute("aria-label", b.name);
+    const drop = Math.round(innerHeight * (.11 + (i % 2) * .09));
+    e.innerHTML = `<svg height="${drop + 22}" viewBox="0 0 100 ${drop + 22}" preserveAspectRatio="none"><path d="M10 ${drop + 22} C22 ${drop * .3} 40 2 50 2 S78 ${drop * .3} 90 ${drop + 22}" fill="none" stroke="#15181d" stroke-width="7" vector-effect="non-scaling-stroke"/></svg><img class="pic${b.cut ? "" : " flat"}" src="${pic(b)}" alt="" style="margin-top:${b.cut ? -12 : -4}px"><span class="tag">${b.name}</span>`;
+    $("#slots").append(e);
+    const s = {e, i, x, a: RM ? 0 : (i % 2 ? -9 : 9), v: 0, y: RM ? 0 : -460 - i * 160, vy: 0};
+    e.onclick = () => { if (!moved) takeDown(i); };
+    e.onpointermove = ev => { if (ev.pointerType === "mouse") s.v += ev.movementX * .9; };
+    x += w + gap;
+    return s;
   });
-  $("pName").textContent = bags[cur].name;
-  $("pCta").href = link(bags[cur]);
+  min = Math.min(0, W - x); rx = 0; vx = 0;
 }
-const step = d => { cur = (cur + d + bags.length) % bags.length; place(); };
-function play(on) {
-  clearInterval(timer); timer = on ? setInterval(() => step(1), 2500) : null;
-  $("play").textContent = on ? "وقف" : "شغّل";
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(.033, (now - last) / 1000); last = now;
+  const before = rx;
+  if (!drag) { rx += vx * dt; vx *= Math.exp(-dt * 3.2); if (rx > 0) { rx += -rx * Math.min(1, dt * 9); vx *= .8; } if (rx < min) { rx += (min - rx) * Math.min(1, dt * 9); vx *= .8; } }
+  const push = drag ? drag.push : (rx - before) / (dt || .016);
+  if (drag) drag.push *= .8;
+  for (const s of slots) {
+    if (!RM) {
+      s.v += (-55 * s.a - 3.2 * s.v + push * .22) * dt; s.a = Math.max(-16, Math.min(16, s.a + s.v * dt));
+      s.vy += (-90 * s.y - 13 * s.vy) * dt; s.y += s.vy * dt;
+    }
+    s.e.style.transform = `translate(${s.x + rx}px,${s.y}px) rotate(${s.a}deg)`;
+  }
+  requestAnimationFrame(tick);
 }
-function render() {
-  cur = 0;
-  $("stage").innerHTML = bags.map(b => `<div class="slide"><img src="${b.img}" alt="${b.name}"></div>`).join("");
-  $("track").innerHTML = bags.map((b, i) => `<article class="card"><img src="${b.img}" alt="${b.name}" loading="lazy"><div class="lbl">${i + 1} / صاكوشة</div><h4>${b.name}</h4><p class="price">90 ألف (900 دج)</p><a class="btn" href="${link(b)}" target="_blank" rel="noopener">${WHATSAPP ? "اطلب في واتساب" : "اطلب في أنستغرام"} <span>←</span></a></article>`).join("");
-  $("heroImg").src = bags[0].img;
-  $("posterImg").src = bags[bags.length - 1].img;
-  place();
-}
-$("next").onclick = () => { play(false); step(1); };
-$("prev").onclick = () => { play(false); step(-1); };
-$("play").onclick = () => play(!timer);
-let x0 = null;
-$("stage").onpointerdown = e => x0 = e.clientX;
-$("stage").onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { play(false); step(e.clientX < x0 ? 1 : -1); } x0 = null; };
-render();
-play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+const rail = $("#rail");
+rail.addEventListener("pointerdown", e => { drag = {x: e.clientX, r: rx, lx: e.clientX, t: e.timeStamp, push: 0}; moved = false; vx = 0; });
+addEventListener("pointermove", e => {
+  if (!drag || open !== null) return;
+  const dx = e.clientX - drag.x, d = Math.max(8, e.timeStamp - drag.t);
+  if (Math.abs(dx) > 8) moved = true;
+  rx = drag.r + dx * (min ? 1 : .3); vx = (e.clientX - drag.lx) / d * 1000; drag.push = vx * .8; drag.lx = e.clientX; drag.t = e.timeStamp;
+});
+const end = e => { if (!drag) return; if (e.timeStamp - drag.t > 90) vx = 0; if (!min) vx = 0, slots.forEach(s => s.v += (drag.r - rx) * .5), rx = 0; drag = null; };
+addEventListener("pointerup", end); addEventListener("pointercancel", end);
 
-// كل تصويرة سميتها تبدا بـ bag- تبان وحدها في الموقع
+/* ---------- تنزيل الساكوشة ---------- */
+const hero = $("#heroImg");
+let photo = false;
+function flyFrom(el, to) {
+  if (RM) return;
+  const a = el.getBoundingClientRect(), b = to.getBoundingClientRect();
+  to.animate([{transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width}) rotate(8deg)`}, {transform: "none"}], {duration: 650, easing: "cubic-bezier(.3,.1,.2,1.08)"});
+}
+function showPhoto(on) {
+  const b = bags[open]; photo = on;
+  hero.src = on ? b.img : pic(b); hero.classList.toggle("zoomed", on || !b.cut);
+  $("#vPhoto").textContent = on ? "شوف الساكوشة" : "شوف التصويرة";
+}
+function takeDown(i) {
+  open = i; drag = null; $("#vName").textContent = bags[i].name; hero.alt = bags[i].name;
+  showPhoto(false); $("#vPhoto").hidden = !bags[i].cut;
+  rail.classList.add("open"); $("#view").classList.add("on"); $("#view").style.visibility = "visible";
+  hero.decode().catch(() => {}).then(() => flyFrom(slots[i].e.querySelector(".pic"), hero));
+  $("#vAdd").focus({preventScroll: true});
+}
+function hangBack() {
+  if (open === null) return;
+  slots[open].v += 45; open = null; rail.classList.remove("open"); $("#view").classList.remove("on"); $("#view").style.visibility = "";
+}
+$("#vClose").onclick = hangBack;
+$("#vPhoto").onclick = () => { showPhoto(!photo); if (!RM) hero.animate([{rotate: "y 90deg"}, {rotate: "y 0deg"}], {duration: 400, easing: "ease-out"}); };
+$("#vAdd").onclick = () => add(open, hero);
+const box = $("#stageImg");
+box.onpointermove = e => { const r = box.getBoundingClientRect(); hero.style.rotate = `0 1 0 ${((e.clientX - r.left) / r.width - .5) * 28}deg`; };
+box.onpointerleave = box.onpointerup = () => hero.style.rotate = "";
+
+/* ---------- القفة ---------- */
+const cart = new Map();
+function add(i, from) {
+  const b = bags[i];
+  const done = () => {
+    cart.set(b.name, {b, n: (cart.get(b.name)?.n || 0) + 1}); drawCart();
+    $("#count").animate([{transform: "scale(1.7)"}, {transform: "none"}], {duration: 400, easing: "ease-out"});
+  };
+  if (RM) return done();
+  const a = from.getBoundingClientRect(), t = $("#count").getBoundingClientRect(), f = new Image();
+  f.src = pic(b); f.className = "fly"; f.style.width = Math.min(a.width, 260) + "px"; document.body.append(f);
+  const w = Math.min(a.width, 260), h = w * .78, x0 = a.left + (a.width - w) / 2, y0 = a.top + (a.height - h) / 2, x1 = t.left + t.width / 2 - w / 2, y1 = t.top + t.height / 2 - h / 2;
+  f.animate([{transform: `translate(${x0}px,${y0}px) scale(1)`}, {transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) + 30}px) scale(.7) rotate(-18deg)`, offset: .5}, {transform: `translate(${x1}px,${y1}px) scale(.08) rotate(10deg)`}], {duration: 800, easing: "cubic-bezier(.45,0,.3,1)"}).onfinish = () => { f.remove(); done(); };
+}
+const items = () => [...cart.values()];
+function drawCart() {
+  const n = items().reduce((a, x) => a + x.n, 0);
+  $("#count").textContent = n;
+  $("#rows").innerHTML = items().map(x => `<div class="row"><img src="${pic(x.b)}" alt=""><span>${x.b.name}</span><button data-n="${x.b.name}" data-d="-1">−</button>${x.n}<button data-n="${x.b.name}" data-d="1">+</button></div>`).join("") || "<p>القفة فارغة.</p>";
+  $("#total").textContent = n ? `المجموع: ${n * PRICE} دج` : "";
+  $("#order").hidden = !n; $("#msg").textContent = "";
+}
+$("#rows").onclick = e => { const n = e.target.dataset.n; if (!n) return; const x = cart.get(n); x.n += +e.target.dataset.d; if (!x.n) cart.delete(n); drawCart(); };
+const toggle = on => document.body.classList.toggle("cart", on);
+$("#cartBtn").onclick = () => toggle(true);
+$("#closeCart").onclick = $("#shade").onclick = () => toggle(false);
+$("#order").onclick = () => {
+  const text = "سلام، حاب نطلب:\n" + items().map(x => `${x.n} × ${x.b.name}`).join("\n") + `\nالمجموع: ${items().reduce((a, x) => a + x.n * PRICE, 0)} دج`;
+  navigator.clipboard?.writeText(text).then(() => $("#msg").textContent = "تكوبات الكوموند ✅ الصقها في أنستغرام:\n" + text, () => $("#msg").textContent = "كوبي هادي وابعثها:\n" + text);
+  if (!navigator.clipboard) $("#msg").textContent = "كوبي هادي وابعثها:\n" + text;
+  window.open("https://ig.me/m/calishait", "_blank", "noopener");
+};
+addEventListener("keydown", e => { if (e.key === "Escape") { hangBack(); toggle(false); } });
+
+/* ---------- العرض الكبير ---------- */
+let P = 0, goal = 0, timer, models = [], seen = false, sd = null, shown = -1;
+const mod = i => ((i % bags.length) + bags.length) % bags.length;
+function draw() {
+  const N = bags.length, W = $("#stage").clientWidth;
+  models.forEach((m, i) => {
+    let d = ((i - P) % N + N) % N; if (d > N / 2) d -= N;
+    const a = Math.min(1, Math.abs(d));
+    m.style.transform = `translate(-50%,-50%) translateX(${d * W * .4}px) scale(${1 - .48 * a}) rotate(${d * 7}deg)`;
+    m.style.opacity = Math.abs(d) > 1.4 ? 0 : 1 - .55 * a; m.style.filter = a > .02 ? `blur(${Math.sin(a * Math.PI / 2) * 3}px)` : ""; m.style.zIndex = 10 - Math.round(a * 5);
+  });
+}
+function label() {
+  const i = mod(Math.round(goal)); if (i === shown) return; shown = i;
+  $("#mName").classList.add("off");
+  setTimeout(() => { $("#mName").textContent = bags[i].name; $("#mName").classList.remove("off"); }, 200);
+  [...$("#dots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+}
+let anim;
+function go(t) {
+  goal = t; label(); cancelAnimationFrame(anim);
+  const from = P, t0 = performance.now(), dur = RM ? 1 : 800;
+  const f = now => { const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; P = from + (t - from) * e; draw(); if (k < 1) anim = requestAnimationFrame(f); };
+  anim = requestAnimationFrame(f); rest();
+}
+function rest() { clearTimeout(timer); if (seen && !RM) timer = setTimeout(() => open === null && !sd ? go(goal + 1) : rest(), 3000); }
+function buildShow() {
+  $("#stage").innerHTML = bags.map(b => `<div class="model"><img class="${b.cut ? "" : "pic flat"}" src="${pic(b)}" alt="${b.name}"></div>`).join("");
+  models = [...$("#stage").children]; models.forEach(m => m.querySelector("img").onload = draw);
+  $("#dots").innerHTML = bags.map((b, i) => `<button aria-label="${b.name}"><i></i></button>`).join("");
+  [...$("#dots").children].forEach((d, i) => d.onclick = () => go(i));
+  P = goal = 0; shown = -1; label(); draw();
+}
+$("#stage").onpointerdown = e => { cancelAnimationFrame(anim); clearTimeout(timer); sd = {x: e.clientX, p: P}; $("#stage").setPointerCapture(e.pointerId); };
+$("#stage").onpointermove = e => { if (sd) { P = sd.p - Math.max(-1, Math.min(1, (e.clientX - sd.x) / ($("#stage").clientWidth * .5))); draw(); } };
+$("#stage").onpointerup = $("#stage").onpointercancel = () => { if (!sd) return; const d = P - sd.p, t = Math.round(sd.p) + (Math.abs(d) > .15 ? Math.sign(d) : 0); sd = null; go(t); };
+$("#mAdd").onclick = () => add(mod(Math.round(goal)), models[mod(Math.round(goal))]);
+new IntersectionObserver(e => { seen = e[0].isIntersecting; rest(); }, {threshold: .4}).observe($("#stage"));
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .6});
+document.querySelectorAll("#how li").forEach((li, i) => { li.style.transitionDelay = i * .08 + "s"; io.observe(li); });
+
+/* ---------- البداية ---------- */
+function start() { hangBack(); buildRail(); buildShow(); drawCart(); }
+let lw = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; hangBack(); buildRail(); draw(); } });
+start(); requestAnimationFrame(tick);
+
+// كل تصويرة سميتها تبدا بـ bag- تبان وحدها. إذا كاينة cut-نفس الاسم.webp (بلا خلفية) تتعلق مقصوصة
 const clean = t => t.replace(/[<>"'&]/g, "");
 fetch("https://api.github.com/repos/vinigr656-ui/-/contents/")
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(files => {
-    const list = files.filter(f => /^bag-.+\.(jpe?g|png|webp)$/i.test(f.name)).map(f =>
-      bags.find(b => b.img === f.name) || {name: clean(f.name.replace(/^bag-/i,"").replace(/\.\w+$/,"").replace(/[-_]/g," ")), img: encodeURIComponent(f.name)});
-    if (list.length) { bags = list; render(); }
+    const names = files.map(f => f.name);
+    const list = names.filter(n => /^bag-.+\.(jpe?g|png|webp)$/i.test(n)).map(n => {
+      const key = n.replace(/^bag-/i, "").replace(/\.\w+$/, ""), known = bags.find(b => b.img === n);
+      const cut = "cut-" + key + ".webp";
+      return known || {name: clean(key.replace(/[-_]/g, " ")), img: encodeURIComponent(n), cut: names.includes(cut) ? encodeURIComponent(cut) : ""};
+    });
+    if (list.length && list.map(b => b.img).join() !== bags.map(b => b.img).join()) { bags = list; start(); }
   })
   .catch(() => {});
 </script>
