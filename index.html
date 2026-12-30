@@ -105,6 +105,12 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;backg
 @keyframes pop{from{opacity:0;transform:scale(.7) translateY(20px)}}
 @keyframes bye{to{opacity:0;visibility:hidden;transform:translateY(-30px)}}
 @media (prefers-reduced-motion:reduce){#welcome{display:none}}
+/* ---------- القفة ---------- */
+#basket{position:fixed;left:50%;bottom:8px;width:240px;height:200px;margin-left:-120px;z-index:55;pointer-events:none;translate:0 130%;visibility:hidden;transition:translate .45s cubic-bezier(.3,1.35,.5,1),visibility .45s}
+#basket.up{translate:0 0;visibility:visible}
+#basket svg,#inside{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#basket svg{filter:drop-shadow(0 8px 10px #0004)}
+#inside img{position:absolute;width:140px;left:50px;top:52px}
 </style>
 </head>
 <body>
@@ -145,6 +151,11 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;backg
 </section>
 <footer>NOVA DZ · <a href="https://github.com/vinigr656-ui/-/upload/main" target="_blank" rel="noopener">➕ زيد صاكوشة (لصاحب المحل)</a></footer>
 
+<div id="basket" aria-hidden="true">
+  <svg viewBox="0 0 240 200"><path d="M62 80C62 -4 178 -4 178 80" fill="none" stroke="#8a5a24" stroke-width="10" stroke-linecap="round"/><ellipse cx="120" cy="80" rx="108" ry="18" fill="#6e4418"/></svg>
+  <div id="inside"></div>
+  <svg viewBox="0 0 240 200"><defs><pattern id="weave" width="24" height="20" patternUnits="userSpaceOnUse"><rect width="24" height="20" fill="#d9a352"/><rect x="1" y="1" width="11" height="8" rx="3" fill="#eabd6e"/><rect x="13" y="11" width="11" height="8" rx="3" fill="#eabd6e"/><rect x="13" y="1" width="11" height="8" rx="3" fill="#bd8436"/><rect x="1" y="11" width="11" height="8" rx="3" fill="#bd8436"/></pattern></defs><path d="M12 80Q120 116 228 80L204 184Q202 196 188 196H52Q38 196 36 184Z" fill="url(#weave)" stroke="#8a5a24" stroke-width="3"/><path d="M19 112Q120 144 221 112" fill="none" stroke="#c0392b" stroke-width="9"/><path d="M12 80Q120 116 228 80" fill="none" stroke="#8a5a24" stroke-width="11" stroke-linecap="round"/><path d="M50 92C50 20 190 20 190 92" fill="none" stroke="#a46d2c" stroke-width="10" stroke-linecap="round"/><text x="120" y="172" text-anchor="middle" font-family="Archivo Black,Arial" font-size="24" fill="#4a2c0d">NOVA DZ</text></svg>
+</div>
 <div id="shade"></div>
 <aside id="cart" aria-label="القفة"><h2>القفة تاعك</h2><div id="rows"></div><p id="total"></p><button class="btn red" id="order">اطلب في أنستغرام</button><button class="btn line" id="closeCart">كمل شوف</button><p id="msg"></p></aside>
 
@@ -239,6 +250,8 @@ box.onpointerleave = box.onpointerup = () => hero.style.rotate = "";
 
 /* ---------- القفة ---------- */
 const cart = new Map();
+const basket = $("#basket"), inside = $("#inside");
+let flying = 0, away;
 function add(i, from) {
   const b = bags[i];
   const done = () => {
@@ -246,10 +259,25 @@ function add(i, from) {
     $("#count").animate([{transform: "scale(1.7)"}, {transform: "none"}], {duration: 400, easing: "ease-out"});
   };
   if (RM) return done();
-  const a = from.getBoundingClientRect(), t = $("#count").getBoundingClientRect(), f = new Image();
-  f.src = pic(b); f.className = "fly"; f.style.width = Math.min(a.width, 260) + "px"; document.body.append(f);
-  const w = Math.min(a.width, 260), h = w * .78, x0 = a.left + (a.width - w) / 2, y0 = a.top + (a.height - h) / 2, x1 = t.left + t.width / 2 - w / 2, y1 = t.top + t.height / 2 - h / 2;
-  f.animate([{transform: `translate(${x0}px,${y0}px) scale(1)`}, {transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) + 30}px) scale(.7) rotate(-18deg)`, offset: .5}, {transform: `translate(${x1}px,${y1}px) scale(.08) rotate(10deg)`}], {duration: 800, easing: "cubic-bezier(.45,0,.3,1)"}).onfinish = () => { f.remove(); done(); };
+  const a = from.getBoundingClientRect();
+  flying++; clearTimeout(away); basket.classList.add("up");
+  const f = new Image(), w = Math.min(a.width, 260);
+  f.src = pic(b); f.className = "fly"; f.style.width = w + "px"; document.body.append(f);
+  // مكان القفة كي تكمل تطلع
+  const bx = innerWidth / 2 - 120, by = innerHeight - 208;
+  const x0 = a.left + (a.width - w) / 2, y0 = a.top + Math.max(0, a.height - w * .78) / 2;
+  const s1 = 140 / w, x1 = bx + 50, y1 = Math.max(70, by - 75);
+  f.style.transformOrigin = "0 0";
+  f.animate([{transform: `translate(${x0}px,${y0}px) scale(1)`}, {transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 40}px) scale(${(1 + s1) / 2}) rotate(-14deg)`, offset: .5}, {transform: `translate(${x1}px,${y1}px) scale(${s1})`}], {duration: 750, easing: "cubic-bezier(.45,0,.3,1)", fill: "forwards"}).onfinish = () => {
+    // تدخل في القفة: بين الخلف والقدام
+    const g = new Image(); g.src = f.src; inside.append(g); f.remove();
+    const up = y1 - (by + 52);
+    g.animate([{transform: `translateY(${up}px)`}, {transform: "translateY(10px)", offset: .8}, {transform: "none"}], {duration: 450, easing: "ease-in"}).onfinish = () => {
+      basket.animate([{scale: "1 1"}, {scale: "1.08 .9"}, {scale: ".96 1.04"}, {scale: "1 1"}], {duration: 350});
+      done();
+      if (!--flying) away = setTimeout(() => { basket.classList.remove("up"); away = setTimeout(() => inside.innerHTML = "", 500); }, 1100);
+    };
+  };
 }
 const items = () => [...cart.values()];
 function drawCart() {
