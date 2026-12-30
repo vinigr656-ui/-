@@ -7,11 +7,11 @@
 <meta name="description" content="متجر NOVA DZ: صاكوشات مع التوصيل في أولاد جلال وسيدي خالد.">
 <link rel="preload" as="image" href="cut-blue.webp">
 <link rel="preload" as="image" href="cut-grey.webp">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Alexandria:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--stage:#ece8e6;--ink:#12161c;--accent:#b3121d}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Cairo,system-ui,Tahoma,sans-serif;background:var(--stage);color:var(--ink);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:Alexandria,system-ui,Tahoma,sans-serif;background:var(--stage);color:var(--ink);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -111,10 +111,33 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;backg
 #basket svg,#inside{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #basket svg{filter:drop-shadow(0 8px 10px #0004)}
 #inside img{position:absolute;width:140px;left:50px;top:52px}
+/* ---------- أسود وذهبي ---------- */
+:root{--stage:#0b0b0d;--ink:#f6efe0;--accent:#d4a13d;--grad:linear-gradient(100deg,#8a6420,#ffe9a8 35%,#d4a13d 65%,#8a6420)}
+body,#rail,#view{background:#0b0b0d}
+#rail{background:radial-gradient(circle at 50% 35%,#3a2d12 0,transparent 60%),#0b0b0d}
+#view{background:radial-gradient(circle at 50% 30%,#3a2d12 0,#0b0b0d 70%)}
+nav .logo,#rail h1,#welcome b{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 4s linear infinite alternate}
+nav .logo{font-size:26px}
+#welcome b{animation:pop .6s both,flow 2s linear infinite alternate}
+#welcome{background:radial-gradient(circle,#3a2d12,#000 75%);color:#f6efe0;animation-delay:2.6s}
+#welcome i{width:120px;height:2px;background:var(--grad);animation:pop .8s .4s both}
+.slot svg path{stroke:#d4a13d}
+.tag{background:#17161a;color:#ffd978;border:1px solid #d4a13d88}
+.btn{background:#f6efe0;color:#0b0b0d}.btn:hover{background:#fff}
+.btn.line{background:none;color:#ffd978}
+.btn.red,#order,#mAdd{background:var(--grad)!important;color:#14100a!important}
+#count{background:var(--accent);color:#111}
+.price,#show .price{color:#ffd978!important}
+.perks{background:#0b0b0d}.perks div{background:#17161a!important;border:1px solid #d4a13d55}
+#show{background:radial-gradient(circle at 50% 40%,var(--tone,#1d3a8a) 0,#0b0b0d 72%)}
+h3.big{color:#ffd978}
+#cart{background:#141317;border-top:2px solid var(--accent)}
+.row{border-color:#ffffff18}
+footer{color:#9b927c}
 </style>
 </head>
 <body>
-<div id="welcome"><b>مرحبا بيك 👋</b><span id="greet">نورت NOVA DZ</span></div>
+<div id="welcome"><b>مرحبا بيك</b><i></i><span id="greet">نورت NOVA DZ</span></div>
 <nav><a class="logo" href="#rail">NOVA DZ</a><button id="cartBtn">القفة <b id="count">0</b></button></nav>
 
 <section id="rail" aria-label="الساكوات">
@@ -353,9 +376,8 @@ addEventListener("error", e => {
 const h = new Date().getHours();
 $("#greet").textContent = (h >= 5 && h < 12 ? "صباح الخير" : "مساء الخير") + "، نورت NOVA DZ";
 const wel = $("#welcome");
-let seenBefore = false;
-try { seenBefore = sessionStorage.getItem("hi"); sessionStorage.setItem("hi", 1); } catch (e) {}
-if (seenBefore) wel.remove(); else { wel.onclick = () => wel.remove(); wel.onanimationend = e => e.animationName === "bye" && wel.remove(); }
+wel.onclick = () => wel.remove();
+wel.onanimationend = e => e.animationName === "bye" && wel.remove();
 
 /* ---------- البداية ---------- */
 function start() { hangBack(); buildRail(); buildShow(); drawCart(); }
